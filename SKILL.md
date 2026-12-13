@@ -37,6 +37,8 @@ node scripts/inject-brand-context.cjs --json
 node scripts/validate-asset.cjs <asset-path>
 ```
 
+**If `docs/brand-guidelines.md` does not exist yet**, the sync/inject scripts have nothing to read. Create it first from `templates/brand-guidelines-starter.md` — filling only facts lugas supplied and leaving the rest as explicit placeholders — instead of treating the script error as the end of the task.
+
 **Extract/compare colors:**
 ```bash
 node scripts/extract-colors.cjs --palette
@@ -106,3 +108,10 @@ intentional, re-run with `--force`.
 1. Parse subcommand from `$ARGUMENTS` (first word)
 2. Load corresponding `references/{subcommand}.md`
 3. Execute with remaining arguments
+
+## House adaptation — how lugas works
+
+- **Never invent brand facts.** Names, colors, fonts, claims, and stats come only from `docs/brand-guidelines.md`, lugas's brief, or assets he supplied. Anything unknown is an explicit placeholder in the doc and is named as a placeholder in the delivery report.
+- A branded deliverable is done only after looking at the final asset against the guidelines (colors, logo rules, voice) — run `scripts/validate-asset.cjs` where it applies, then eyeball the render.
+- Execute first and report briefly in casual Indonesian; brand updates sync through the scripts in one pass (guidelines -> tokens) rather than editing token files by hand.
+- If several installed skills touch the same asset (brand + design-system + ui-styling), combine them freely and note which were used.
